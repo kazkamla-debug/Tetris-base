@@ -1,0 +1,250 @@
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.app__new-game {
+  background: var(--accent);
+  color: #06263a;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.app__new-game:hover {
+  filter: brightness(1.1);
+}
+
+/* Status banner ---------------------------------------------------------- */
+.status {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+}
+
+.status--hit {
+  background: #3f1d1d;
+  border-color: var(--cell-hit);
+}
+
+.status--miss {
+  background: #23304a;
+  border-color: var(--text-dim);
+}
+
+.status--thinking {
+  background: #1e2f47;
+  border-color: var(--accent);
+}
+
+.status--win {
+  background: #14532d;
+  border-color: #22c55e;
+}
+
+.status--lose {
+  background: #4c1d1d;
+  border-color: var(--cell-hit);
+}
+
+/* Boards ----------------------------------------------------------------- */
+.app__boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.board {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 1rem;
+  flex: 1 1 320px;
+  max-width: 420px;
+}
+
+.board__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.board__grid-wrap {
+  display: inline-block;
+  width: 100%;
+}
+
+.board__col-headers,
+.board__row {
+  display: grid;
+  grid-template-columns: 1.4rem repeat(10, 1fr);
+  gap: 3px;
+}
+
+.board__row {
+  margin-top: 3px;
+}
+
+.board__header,
+.board__corner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  aspect-ratio: 1 / 1;
+}
+
+/* Cells ------------------------------------------------------------------ */
+.cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 4px;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    filter 0.12s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell:not(:disabled):hover {
+  filter: brightness(1.25);
+  transform: scale(1.05);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell--unknown {
+  background: var(--cell-unknown);
+}
+
+.cell--ship {
+  background: var(--cell-ship);
+}
+
+.cell--hit {
+  background: var(--cell-hit);
+}
+
+.cell--miss {
+  background: var(--cell-miss);
+  color: var(--text-dim);
+}
+
+.cell--sunk {
+  background: var(--cell-sunk);
+}
+
+/* Log -------------------------------------------------------------------- */
+.log {
+  margin-top: 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.log__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.log__empty {
+  margin: 0;
+  color: var(--text-dim);
+}
+
+.log__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.log__entry {
+  font-size: 0.92rem;
+  color: var(--text);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  padding-bottom: 0.25rem;
+}
+
+/* Legend ----------------------------------------------------------------- */
+.app__footer {
+  margin-top: 1.5rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend__swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  aspect-ratio: auto;
+  cursor: default;
+}
+
+.legend__swatch:hover {
+  transform: none;
+  filter: none;
+}
+
+/* Narrow screens: stack the two boards vertically. */
+@media (max-width: 720px) {
+  .app__boards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .board {
+    width: 100%;
+    max-width: 480px;
+  }
+}
