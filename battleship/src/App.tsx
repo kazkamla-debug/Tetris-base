@@ -3,6 +3,9 @@ import './App.css';
 import { Board } from './components/Board';
 import { GameLog } from './components/GameLog';
 import { StatusMessage } from './components/StatusMessage';
+import { HowToPlay } from './components/HowToPlay';
+import { Legend } from './components/Legend';
+import { FleetStatus } from './components/FleetStatus';
 import { BattleshipAI } from './game/ai';
 import {
   areAllShipsSunk,
@@ -10,7 +13,7 @@ import {
   placeShipsRandomly,
   receiveAttack,
 } from './game/logic';
-import { cellLabel } from './game/format';
+import { cellLabel, shipNameJa } from './game/format';
 import type { Board as BoardModel, Coord } from './game/types';
 
 type Phase = 'player' | 'computer' | 'over';
@@ -18,6 +21,8 @@ type Tone = 'neutral' | 'hit' | 'miss' | 'win' | 'lose';
 
 const COMPUTER_DELAY_MS = 800;
 const MAX_LOG = 12;
+
+const START_STATUS = 'あなたのばん！みぎの「てきのうみ」をクリックしてね 👉';
 
 function freshBoard(): BoardModel {
   return placeShipsRandomly(createEmptyBoard());
@@ -32,7 +37,7 @@ export default function App() {
   const [playerBoard, setPlayerBoard] = useState<BoardModel>(freshBoard);
   const [enemyBoard, setEnemyBoard] = useState<BoardModel>(freshBoard);
   const [phase, setPhase] = useState<Phase>('player');
-  const [status, setStatus] = useState('Your turn — fire at the Enemy Board!');
+  const [status, setStatus] = useState(START_STATUS);
   const [tone, setTone] = useState<Tone>('neutral');
   const [log, setLog] = useState<string[]>([]);
 
@@ -67,7 +72,7 @@ export default function App() {
     setPlayerBoard(freshBoard());
     setEnemyBoard(freshBoard());
     setPhase('player');
-    setStatus('Your turn — fire at the Enemy Board!');
+    setStatus(START_STATUS);
     setTone('neutral');
     setLog([]);
   }, [clearTimer]);
@@ -82,18 +87,18 @@ export default function App() {
 
     const where = cellLabel(target);
     if (result.sunkShip) {
-      addLog(`Computer fired at ${where} — Sunk your ${result.sunkShip.type}!`);
+      addLog(`🤖 コンピューター → ${where}：あなたの${shipNameJa(result.sunkShip.type)}をしずめた！💥`);
     } else {
-      addLog(`Computer fired at ${where} — ${result.hit ? 'Hit!' : 'Miss!'}`);
+      addLog(`🤖 コンピューター → ${where}：${result.hit ? 'あたり！🔥' : 'はずれ 💧'}`);
     }
 
     if (areAllShipsSunk(next)) {
       setPhase('over');
-      setStatus('Computer won! 💥');
+      setStatus('まけちゃった… 💥 コンピューターのかち');
       setTone('lose');
     } else {
       setPhase('player');
-      setStatus(result.hit ? 'Computer hit you! Your turn.' : 'Your turn.');
+      setStatus(result.hit ? 'あてられた！つぎはあなたのばん 👉' : 'あなたのばん！こうげきしてね 👉');
       setTone(result.hit ? 'hit' : 'neutral');
     }
   }, [addLog]);
@@ -113,17 +118,17 @@ export default function App() {
 
       const where = cellLabel(coord);
       if (result.sunkShip) {
-        addLog(`You fired at ${where} — Sunk their ${result.sunkShip.type}!`);
+        addLog(`🫵 あなた → ${where}：てきの${shipNameJa(result.sunkShip.type)}をしずめた！💥`);
       } else {
-        addLog(`You fired at ${where} — ${result.hit ? 'Hit!' : 'Miss!'}`);
+        addLog(`🫵 あなた → ${where}：${result.hit ? 'あたり！🔥' : 'はずれ 💧'}`);
       }
 
       if (areAllShipsSunk(next)) {
         setPhase('over');
-        setStatus('You won! 🎉');
+        setStatus('かった！🎉 てきのふねをぜんぶしずめたよ！');
         setTone('win');
       } else {
-        setStatus(result.hit ? 'Hit!' : 'Miss!');
+        setStatus(result.hit ? 'あたり！🔥' : 'はずれ… 💧');
         setTone(result.hit ? 'hit' : 'miss');
         // Hand the turn to the computer after a short, visible delay.
         setPhase('computer');
@@ -135,7 +140,7 @@ export default function App() {
   // When it becomes the computer's turn, show a message then attack.
   useEffect(() => {
     if (phase !== 'computer') return;
-    setStatus('Computer is attacking…');
+    setStatus('コンピューターがこうげきちゅう… 🤖');
     setTone('neutral');
     clearTimer();
     timerRef.current = setTimeout(() => {
@@ -149,38 +154,48 @@ export default function App() {
   return (
     <div className="app">
       <header className="app__header">
-        <h1 className="app__title">AI Battleship</h1>
+        <div className="app__brand">
+          <h1 className="app__title">バトルシップ</h1>
+          <p className="app__tagline">コンピューターとたいせん！</p>
+        </div>
         <button type="button" className="btn" onClick={newGame}>
-          New Game
+          🔄 さいしょから
         </button>
       </header>
+
+      <HowToPlay />
 
       <StatusMessage message={status} tone={tone} />
 
       <main className="boards">
         <Board
-          title="Player Board"
+          title="🚢 あなたのかいぐん"
+          subtitle="コンピューターがここをこうげきしてくるよ"
           board={playerBoard}
           hideShips={false}
           disabled
         />
         <Board
-          title="Enemy Board"
+          title="🎯 てきのうみ"
+          subtitle={
+            boardsLocked ? 'まってね…' : '👇 ここのマスをクリックしてこうげき！'
+          }
           board={enemyBoard}
           hideShips
           disabled={boardsLocked}
+          active={!boardsLocked}
           onCellClick={handleEnemyCellClick}
         />
       </main>
 
-      <GameLog entries={log} />
+      <section className="fleets" aria-label="ふねののこり">
+        <FleetStatus label="🎯 てきのふね" ships={enemyBoard.ships} />
+        <FleetStatus label="🚢 あなたのふね" ships={playerBoard.ships} />
+      </section>
 
-      <footer className="app__footer">
-        <p>
-          Click a cell on the <strong>Enemy Board</strong> to fire. Sink the
-          whole enemy fleet before the computer sinks yours.
-        </p>
-      </footer>
+      <Legend />
+
+      <GameLog entries={log} />
     </div>
   );
 }

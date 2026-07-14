@@ -6,9 +6,11 @@ interface GameLogProps {
 export function GameLog({ entries }: GameLogProps) {
   return (
     <section className="log" aria-label="Game log">
-      <h2 className="log__title">Game Log</h2>
+      <h2 className="log__title">ゲームのきろく</h2>
       {entries.length === 0 ? (
-        <p className="log__empty">No moves yet. Fire at the Enemy Board!</p>
+        <p className="log__empty">
+          まだうごきがないよ。みぎの「てきのうみ」をクリックしてね！
+        </p>
       ) : (
         <ul className="log__list">
           {entries.map((entry, i) => (

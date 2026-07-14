@@ -10,6 +10,24 @@ interface CellProps {
   onClick?: (coord: Coord) => void;
 }
 
+/** Emoji shown in a cell for each visible state (kid-friendly markers). */
+const MARKERS: Record<CellState, string> = {
+  unknown: '',
+  ship: '🚢',
+  hit: '🔥',
+  miss: '💧',
+  sunk: '💥',
+};
+
+/** Plain-language Japanese description of each state (for screen readers). */
+const STATE_LABELS: Record<CellState, string> = {
+  unknown: 'うみ',
+  ship: 'じぶんのふね',
+  hit: 'めいちゅう',
+  miss: 'はずれ',
+  sunk: 'しずんだ',
+};
+
 export function Cell({ state, coord, hideShips, disabled, onClick }: CellProps) {
   // On the enemy board un-hit ship cells must look like water.
   const displayState = hideShips && state === 'ship' ? 'unknown' : state;
@@ -19,13 +37,11 @@ export function Cell({ state, coord, hideShips, disabled, onClick }: CellProps) 
     <button
       type="button"
       className={`cell cell--${displayState}`}
-      aria-label={`${cellLabel(coord)} ${displayState}`}
+      aria-label={`${cellLabel(coord)} ${STATE_LABELS[displayState]}`}
       disabled={!clickable}
       onClick={onClick ? () => onClick(coord) : undefined}
     >
-      {displayState === 'hit' && '✳'}
-      {displayState === 'sunk' && '✖'}
-      {displayState === 'miss' && '•'}
+      {MARKERS[displayState]}
     </button>
   );
 }

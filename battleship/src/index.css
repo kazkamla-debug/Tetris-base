@@ -8,12 +8,12 @@
   --accent: #4fd1c5;
   --hit: #f6ad55;
   --sunk: #e53e3e;
-  --miss: #4a5a70;
-  --ship: #4a6f8a;
+  --miss: #3a475b;
+  --ship: #5b86a6;
 
   color-scheme: dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Hiragino Maru Gothic ProN',
+    'Hiragino Kaku Gothic ProN', Meiryo, 'Noto Sans JP', Helvetica, Arial, sans-serif;
   color: var(--ink);
   background-color: var(--bg);
 }
