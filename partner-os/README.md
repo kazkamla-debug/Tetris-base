@@ -168,5 +168,31 @@ nine pages plus the Concept Guide in the dev server on a laptop-width screen. Fi
 - **Toolchain stability:** the default scaffold pulled bleeding-edge Vite 8 (Rolldown), whose native
   binding failed to install in this environment. Pinned to stable **Vite 7 + `@vitejs/plugin-react` 5**
   and documented the **Node 20.19+/22.12+** requirement so the app builds reliably.
-- *(Additional usability/visual findings from the click-through are recorded here after the review — see
-  the notes below.)*
+
+### Browser click-through (all 10 routes, laptop width)
+
+I ran the dev server and clicked through every route while recording. Verified end-to-end:
+
+- **Navigation** — all 10 sidebar links (`/`, `/partners`, `/accounts`, `/use-case`, `/sales-play`,
+  `/meeting`, `/forecast`, `/weekly-review`, `/plan-90`, `/concepts`) render without blank states or
+  console errors; the active link highlights correctly and the catch-all route falls back to the Dashboard.
+- **Dashboard metrics are derived, not hard-coded** — 5 partners, 5 accounts, 5 opportunities,
+  ¥1.3億 partner-sourced, ¥2.2億 partner-influenced, 1 high-risk, 2 next actions due this week,
+  avg. confidence Medium (2.2/3). These match the sample data.
+- **Generators are input-dependent** (the key correctness check): the Use Case generator switches its
+  recommended use cases from the Brownfield set (Legacy understanding, Test generation, Java upgrade)
+  to the Greenfield set (MVP, Internal tool, Prototype) when the opportunity type changes; the Sales
+  Play generator swaps its emphasis from SHIFT (quality / testing / Devin Review) to Fujitsu
+  (large-scale SI transformation / Devin-powered service offerings) when the partner changes.
+- **Forecast scoring recomputes live** — selecting the Public Sector opportunity prefills 3/9 → **Low**,
+  and ticking criteria transitions the pill 5/9 → **Medium** → 8/9 → **High**, matching the ≥7 / 4–6
+  thresholds. The panel also lists exactly which criteria remain to close.
+- **Meeting structurer** — the prefilled SHIFT note is correctly classified Partner-sourced / High
+  confidence with the "Test generation + Devin Review" use case, owner and due date extracted.
+- **Concept Guide + tooltips** — Interlock, Brownfield and Greenfield definitions render on `/concepts`
+  and also surface as hover tooltips on the Dashboard "interlock" term and the Brownfield/Greenfield
+  pills.
+
+**Issues found:** none blocking. Contrast, color-coded pills, responsiveness and the 90-Day Plan's
+blue→teal→orange progression all read correctly at laptop width, so no additional fixes were required
+beyond the toolchain pinning above.
