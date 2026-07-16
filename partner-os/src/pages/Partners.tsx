@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { PageHeader, Section, Card, Pill, OnboardingPill } from '../components/ui'
-import { partners } from '../data/partners'
+import { usePartners } from '../data/partners'
+import { useI18n } from '../i18n/core'
 
 export default function Partners() {
+  const { t } = useI18n()
+  const partners = usePartners()
   const [selectedId, setSelectedId] = useState(partners[0].id)
-  const selected = partners.find((p) => p.id === selectedId)!
+  const selected = partners.find((p) => p.id === selectedId) ?? partners[0]
 
   return (
     <>
       <PageHeader
-        eyebrow="Repeatable revenue engine"
-        title="Partner Profiles"
-        desc="Strategic partners, their role in the Devin ecosystem, champions, onboarding status and Devin fit."
+        eyebrow={t('partners.eyebrow')}
+        title={t('partners.title')}
+        desc={t('partners.desc')}
       />
 
       <div className="grid-2" style={{ gridTemplateColumns: '340px 1fr', alignItems: 'start' }}>
@@ -54,7 +57,7 @@ export default function Partners() {
 
           <p className="muted mb-3">{selected.roleInEcosystem}</p>
 
-          <Section title="Devin fit">
+          <Section title={t('partners.devinFit')}>
             <div className="tag-list">
               {selected.devinFit.map((f) => (
                 <Pill key={f} variant="enablement" dot>{f}</Pill>
@@ -64,7 +67,7 @@ export default function Partners() {
 
           <div className="grid-2">
             <div>
-              <div className="field-label">Strengths</div>
+              <div className="field-label">{t('partners.strengths')}</div>
               <div className="tag-list">
                 {selected.strengths.map((s) => (
                   <Pill key={s} variant="strategy">{s}</Pill>
@@ -72,7 +75,7 @@ export default function Partners() {
               </div>
             </div>
             <div>
-              <div className="field-label">Target industries</div>
+              <div className="field-label">{t('partners.industries')}</div>
               <div className="tag-list">
                 {selected.targetIndustries.map((s) => (
                   <Pill key={s} variant="neutral">{s}</Pill>
@@ -82,19 +85,19 @@ export default function Partners() {
           </div>
 
           <dl className="kv mt-4">
-            <dt>Business champion</dt>
+            <dt>{t('partners.businessChampion')}</dt>
             <dd>{selected.businessChampion}</dd>
-            <dt>Technical champion</dt>
+            <dt>{t('partners.technicalChampion')}</dt>
             <dd>{selected.technicalChampion}</dd>
-            <dt>Executive sponsor</dt>
+            <dt>{t('partners.executiveSponsor')}</dt>
             <dd>{selected.executiveSponsor}</dd>
-            <dt>Current focus</dt>
+            <dt>{t('partners.currentFocus')}</dt>
             <dd>{selected.currentFocus}</dd>
-            <dt>Next action</dt>
+            <dt>{t('partners.nextAction')}</dt>
             <dd>{selected.nextAction}</dd>
           </dl>
 
-          <Section title="Risks" >
+          <Section title={t('partners.risks')} >
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {selected.risks.map((r) => (
                 <li key={r} className="muted">{r}</li>

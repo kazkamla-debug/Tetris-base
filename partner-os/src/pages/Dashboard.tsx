@@ -1,80 +1,75 @@
 import { PageHeader, Section, StatCard, Tooltip } from '../components/ui'
-import { computeMetrics, formatJPY } from '../data/pipeline'
-import { concepts } from '../data/concepts'
+import { useMetrics, formatJPY } from '../data/pipeline'
+import { useConceptMap } from '../data/concepts'
+import { useI18n } from '../i18n/core'
 
 export default function Dashboard() {
-  const m = computeMetrics()
+  const { t } = useI18n()
+  const m = useMetrics()
+  const concepts = useConceptMap()
 
   return (
     <>
       <PageHeader
-        eyebrow="Operating overview"
-        title="Partner Operating System — Japan"
+        eyebrow={t('dash.eyebrow')}
+        title={t('dash.title')}
         desc={
           <>
-            A single operating view for building a repeatable partner revenue engine with Devin in Japan:
-            partner enablement, target-account{' '}
+            {t('dash.desc.a')}
             <Tooltip variant="wrap" text={concepts.interlock.full}>
-              <span className="tip-trigger">interlock</span>
-            </Tooltip>{' '}
-            , and forecast discipline. All metrics are derived from the sample data.
+              <span className="tip-trigger">{t('dash.desc.interlock')}</span>
+            </Tooltip>
+            {t('dash.desc.b')}
           </>
         }
       />
 
-      <Section title="Key metrics" desc="Derived from partner, account and opportunity sample data.">
+      <Section title={t('dash.metrics')} desc={t('dash.metrics.desc')}>
         <div className="stat-grid">
-          <StatCard label="Strategic partners" value={m.strategicPartners} sub="ULS, SHIFT, CTC, NTT DATA, Fujitsu" tone="strategy" />
-          <StatCard label="Target accounts" value={m.targetAccounts} sub="Across finance, mfg, retail, public, software" tone="strategy" />
-          <StatCard label="Active opportunities" value={m.activeOpportunities} sub="In discovery → PoV scoping" tone="strategy" />
+          <StatCard label={t('dash.stat.partners')} value={m.strategicPartners} sub={t('dash.stat.partners.sub')} tone="strategy" />
+          <StatCard label={t('dash.stat.accounts')} value={m.targetAccounts} sub={t('dash.stat.accounts.sub')} tone="strategy" />
+          <StatCard label={t('dash.stat.opps')} value={m.activeOpportunities} sub={t('dash.stat.opps.sub')} tone="strategy" />
           <StatCard
-            label="Partner-sourced pipeline"
+            label={t('dash.stat.sourced')}
             value={formatJPY(m.partnerSourcedPipeline)}
-            sub="Originated by partners"
+            sub={t('dash.stat.sourced.sub')}
             tone="strategy"
-            info="Pipeline where the partner originated the opportunity."
+            info={t('dash.stat.sourced.info')}
           />
           <StatCard
-            label="Partner-influenced pipeline"
+            label={t('dash.stat.influenced')}
             value={formatJPY(m.partnerInfluencedPipeline)}
-            sub="Advanced with partner help"
+            sub={t('dash.stat.influenced.sub')}
             tone="enablement"
-            info="Pipeline the partner materially helped advance but did not originate."
+            info={t('dash.stat.influenced.info')}
           />
-          <StatCard label="High-risk opportunities" value={m.highRiskOpportunities} sub="Low forecast confidence" tone="risk" />
-          <StatCard label="Next actions due this week" value={m.nextActionsDueThisWeek} sub="14–20 Jul 2026" tone="forecast" />
-          <StatCard label="Avg. forecast confidence" value={m.averageForecastConfidence} sub={`${m.highConfidence} High · ${m.mediumConfidence} Med · ${m.lowConfidence} Low`} tone="forecast" />
+          <StatCard label={t('dash.stat.highRisk')} value={m.highRiskOpportunities} sub={t('dash.stat.highRisk.sub')} tone="risk" />
+          <StatCard label={t('dash.stat.due')} value={m.nextActionsDueThisWeek} sub={t('dash.stat.due.sub')} tone="forecast" />
+          <StatCard
+            label={t('dash.stat.avg')}
+            value={m.averageForecastConfidence}
+            sub={`${m.highConfidence} ${t('conf.High')} · ${m.mediumConfidence} ${t('conf.Medium')} · ${m.lowConfidence} ${t('conf.Low')}`}
+            tone="forecast"
+          />
         </div>
       </Section>
 
-      <Section
-        title="The three operating motions"
-        desc="How this system turns partner relationships into repeatable, forecastable revenue."
-      >
+      <Section title={t('dash.motions')} desc={t('dash.motions.desc')}>
         <div className="motion-grid">
           <div className="motion-card m-strategy">
-            <div className="m-num">MOTION 01</div>
-            <div className="m-title">Repeatable partner revenue engine</div>
-            <div className="m-desc">
-              Strategic partners, shared target accounts and one use-case hypothesis per account — a repeatable
-              motion instead of one-off deals. Tracked in Partner Profiles and Target Account Plans.
-            </div>
+            <div className="m-num">{t('motion.num')} 01</div>
+            <div className="m-title">{t('dash.m1.title')}</div>
+            <div className="m-desc">{t('dash.m1.desc')}</div>
           </div>
           <div className="motion-card m-enablement">
-            <div className="m-num">MOTION 02</div>
-            <div className="m-title">Partner onboarding + enablement</div>
-            <div className="m-desc">
-              Onboard and enable each partner to position Devin correctly, then turn that enablement into pipeline
-              with the Use Case and Sales Play generators.
-            </div>
+            <div className="m-num">{t('motion.num')} 02</div>
+            <div className="m-title">{t('dash.m2.title')}</div>
+            <div className="m-desc">{t('dash.m2.desc')}</div>
           </div>
           <div className="motion-card m-forecast">
-            <div className="m-num">MOTION 03</div>
-            <div className="m-title">Sales interlock + forecast discipline</div>
-            <div className="m-desc">
-              Structure meetings and next actions, score forecast confidence, and run a weekly pipeline review so
-              partner, account and technical teams stay interlocked.
-            </div>
+            <div className="m-num">{t('motion.num')} 03</div>
+            <div className="m-title">{t('dash.m3.title')}</div>
+            <div className="m-desc">{t('dash.m3.desc')}</div>
           </div>
         </div>
       </Section>

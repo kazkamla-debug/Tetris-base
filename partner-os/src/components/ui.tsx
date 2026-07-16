@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { useI18n } from '../i18n/core'
+import type { ui } from '../i18n/ui'
 
 /* ---------- PageHeader ---------- */
 export function PageHeader({ eyebrow, title, desc }: { eyebrow?: string; title: string; desc?: ReactNode }) {
@@ -64,33 +66,36 @@ export function Pill({ children, variant = 'neutral', dot = false }: { children:
 }
 
 export function ConfidencePill({ level }: { level: 'High' | 'Medium' | 'Low' }) {
+  const { t } = useI18n()
   const variant: PillVariant = level === 'High' ? 'ok' : level === 'Medium' ? 'warn' : 'risk'
-  return <Pill variant={variant} dot>{level}</Pill>
+  return <Pill variant={variant} dot>{t(`conf.${level}` as keyof typeof ui)}</Pill>
 }
 
 export function OpportunityTypePill({ type }: { type: 'Brownfield' | 'Greenfield' }) {
+  const { t } = useI18n()
   return (
-    <Tooltip
-      variant="wrap"
-      text={
-        type === 'Brownfield'
-          ? 'Brownfield: an existing codebase / legacy / production system — Devin helps with legacy understanding, testing, security remediation, version upgrades and modernization.'
-          : 'Greenfield: building something new from scratch — new apps, prototypes, MVPs and internal tools.'
-      }
-    >
-      <Pill variant={type === 'Brownfield' ? 'brownfield' : 'greenfield'} dot>{type}</Pill>
+    <Tooltip variant="wrap" text={type === 'Brownfield' ? t('tip.brownfield') : t('tip.greenfield')}>
+      <Pill variant={type === 'Brownfield' ? 'brownfield' : 'greenfield'} dot>
+        {t(`type.${type}` as keyof typeof ui)}
+      </Pill>
     </Tooltip>
   )
 }
 
 export function SourcingPill({ sourcing }: { sourcing: 'Partner-sourced' | 'Partner-influenced' }) {
-  return <Pill variant={sourcing === 'Partner-sourced' ? 'strategy' : 'enablement'}>{sourcing}</Pill>
+  const { t } = useI18n()
+  return (
+    <Pill variant={sourcing === 'Partner-sourced' ? 'strategy' : 'enablement'}>
+      {t(`sourcing.${sourcing}` as keyof typeof ui)}
+    </Pill>
+  )
 }
 
 export function OnboardingPill({ status }: { status: string }) {
+  const { t } = useI18n()
   const s = status.toLowerCase()
   const variant: PillVariant = s === 'enabled' || s === 'active' ? 'ok' : s === 'onboarding' ? 'warn' : 'neutral'
-  return <Pill variant={variant} dot>{status}</Pill>
+  return <Pill variant={variant} dot>{t(`onboarding.${status}` as keyof typeof ui)}</Pill>
 }
 
 /* ---------- Tooltip ---------- */

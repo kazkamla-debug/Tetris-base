@@ -1,14 +1,13 @@
 import { PageHeader, Section } from '../components/ui'
-import { planPhases } from '../data/pipeline'
+import { usePlanPhases } from '../data/pipeline'
+import { useI18n } from '../i18n/core'
 
 export default function Plan90() {
+  const { t } = useI18n()
+  const planPhases = usePlanPhases()
   return (
     <>
-      <PageHeader
-        eyebrow="Operating plan"
-        title="90-Day Action Plan"
-        desc="From alignment to enablement to forecast discipline — the first 90 days of building a repeatable partner revenue engine in Japan."
-      />
+      <PageHeader eyebrow={t('plan.eyebrow')} title={t('plan.title')} desc={t('plan.desc')} />
 
       <Section>
         <div className="plan-cols">
