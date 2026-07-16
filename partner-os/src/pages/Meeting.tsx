@@ -1,24 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { PageHeader, Section, Card, ConfidencePill, SourcingPill } from '../components/ui'
 import { structureMeeting } from '../lib/meetingStructurer'
 import type { MeetingStructured } from '../lib/meetingStructurer'
-import { sampleMeetingNote } from '../data/pipeline'
+import { useSampleMeetingNote } from '../data/pipeline'
+import { useI18n } from '../i18n/core'
 
 export default function Meeting() {
+  const { t, lang } = useI18n()
+  const sampleMeetingNote = useSampleMeetingNote()
   const [note, setNote] = useState(sampleMeetingNote)
-  const [result, setResult] = useState<MeetingStructured | null>(() => structureMeeting(sampleMeetingNote))
+  const [result, setResult] = useState<MeetingStructured | null>(() => structureMeeting(sampleMeetingNote, lang))
+
+  useEffect(() => {
+    setNote(sampleMeetingNote)
+    setResult(structureMeeting(sampleMeetingNote, lang))
+  }, [lang, sampleMeetingNote])
 
   return (
     <>
-      <PageHeader
-        eyebrow="Forecast discipline"
-        title="Meeting Summary / Next Action Tracker"
-        desc="Paste a partner meeting note and structure it into an opportunity, roles, next action and forecast signal. Keyword-based rules."
-      />
+      <PageHeader eyebrow={t('mtg.eyebrow')} title={t('mtg.title')} desc={t('mtg.desc')} />
 
       <div className="grid-2" style={{ alignItems: 'start' }}>
         <Card>
-          <Section title="Meeting notes">
+          <Section title={t('mtg.notes')}>
             <textarea
               className="inp"
               style={{ minHeight: 340 }}
@@ -26,8 +30,13 @@ export default function Meeting() {
               onChange={(e) => setNote(e.target.value)}
             />
             <div className="row mt-3">
-              <button className="btn" onClick={() => setResult(structureMeeting(note))}>Structure Meeting Notes</button>
-              <button className="btn btn-secondary" onClick={() => { setNote(sampleMeetingNote); setResult(structureMeeting(sampleMeetingNote)) }}>Reset sample</button>
+              <button className="btn" onClick={() => setResult(structureMeeting(note, lang))}>{t('mtg.structure')}</button>
+              <button
+                className="btn btn-secondary"
+                onClick={() => { setNote(sampleMeetingNote); setResult(structureMeeting(sampleMeetingNote, lang)) }}
+              >
+                {t('mtg.reset')}
+              </button>
             </div>
           </Section>
         </Card>
@@ -37,34 +46,34 @@ export default function Meeting() {
             <div className="output-block">
               <div className="row mb-3">
                 <SourcingPill sourcing={result.sourcingClassification} />
-                <span className="small muted">Forecast:</span>
+                <span className="small muted">{t('mtg.forecast')}</span>
                 <ConfidencePill level={result.forecastConfidence} />
               </div>
               <dl className="kv">
-                <dt>Meeting summary</dt>
+                <dt>{t('mtg.o.summary')}</dt>
                 <dd>{result.meetingSummary}</dd>
-                <dt>Opportunity identified</dt>
+                <dt>{t('mtg.o.opportunity')}</dt>
                 <dd>{result.opportunityIdentified}</dd>
-                <dt>Use case</dt>
+                <dt>{t('mtg.o.useCase')}</dt>
                 <dd>{result.useCase}</dd>
-                <dt>Partner role</dt>
+                <dt>{t('mtg.o.partnerRole')}</dt>
                 <dd>{result.partnerRole}</dd>
-                <dt>Account Director role</dt>
+                <dt>{t('mtg.o.adRole')}</dt>
                 <dd>{result.accountDirectorRole}</dd>
-                <dt>Technical team role</dt>
+                <dt>{t('mtg.o.techRole')}</dt>
                 <dd>{result.technicalTeamRole}</dd>
-                <dt>Next action</dt>
+                <dt>{t('mtg.o.next')}</dt>
                 <dd>{result.nextAction}</dd>
-                <dt>Owner</dt>
+                <dt>{t('mtg.o.owner')}</dt>
                 <dd>{result.owner}</dd>
-                <dt>Due date</dt>
+                <dt>{t('mtg.o.due')}</dt>
                 <dd>{result.dueDate}</dd>
-                <dt>Risk</dt>
+                <dt>{t('mtg.o.risk')}</dt>
                 <dd>{result.risk}</dd>
               </dl>
             </div>
           ) : (
-            <div className="empty-state">Structure a note to see the output.</div>
+            <div className="empty-state">{t('mtg.empty')}</div>
           )}
         </div>
       </div>

@@ -1,20 +1,32 @@
 import { useState } from 'react'
 import { PageHeader, Section, Card, Table, OpportunityTypePill, ConfidencePill, Pill } from '../components/ui'
-import { accounts } from '../data/accounts'
+import { useAccounts } from '../data/accounts'
+import { useI18n } from '../i18n/core'
 
 export default function Accounts() {
+  const { t } = useI18n()
+  const accounts = useAccounts()
   const [openId, setOpenId] = useState<string | null>(accounts[0].id)
 
   return (
     <>
       <PageHeader
-        eyebrow="Repeatable revenue engine"
-        title="Target Account Plans"
-        desc="Prioritized target accounts with the partner involved, opportunity type, pains, proposed Devin use case, roles and forecast confidence."
+        eyebrow={t('accounts.eyebrow')}
+        title={t('accounts.title')}
+        desc={t('accounts.desc')}
       />
 
-      <Section title="Accounts" desc="Click a row to expand the full account plan.">
-        <Table columns={['Account', 'Industry', 'Partner', 'Type', 'Proposed Devin use case', 'Confidence']}>
+      <Section title={t('accounts.section')} desc={t('accounts.section.desc')}>
+        <Table
+          columns={[
+            t('accounts.col.account'),
+            t('accounts.col.industry'),
+            t('accounts.col.partner'),
+            t('accounts.col.type'),
+            t('accounts.col.useCase'),
+            t('accounts.col.confidence'),
+          ]}
+        >
           {accounts.map((a) => (
             <tr key={a.id} style={{ cursor: 'pointer' }} onClick={() => setOpenId(openId === a.id ? null : a.id)}>
               <td><strong>{a.name}</strong></td>
@@ -28,7 +40,7 @@ export default function Accounts() {
         </Table>
       </Section>
 
-      <Section title="Account plan detail">
+      <Section title={t('accounts.detail')}>
         <div className="stack" style={{ gap: 14 }}>
           {accounts
             .filter((a) => a.id === openId)
@@ -43,29 +55,29 @@ export default function Accounts() {
                 </div>
                 <div className="row mb-3">
                   <Pill variant="neutral">{a.industry}</Pill>
-                  <Pill variant="strategy">Partner: {a.partnerInvolved}</Pill>
+                  <Pill variant="strategy">{t('common.partner')}: {a.partnerInvolved}</Pill>
                 </div>
                 <dl className="kv">
-                  <dt>Business pain</dt>
+                  <dt>{t('accounts.businessPain')}</dt>
                   <dd>{a.businessPain}</dd>
-                  <dt>Technical pain</dt>
+                  <dt>{t('accounts.technicalPain')}</dt>
                   <dd>{a.technicalPain}</dd>
-                  <dt>Proposed Devin use case</dt>
+                  <dt>{t('accounts.useCase')}</dt>
                   <dd>{a.proposedDevinUseCase}</dd>
-                  <dt>Partner role</dt>
+                  <dt>{t('accounts.partnerRole')}</dt>
                   <dd>{a.partnerRole}</dd>
-                  <dt>Cognition sales role</dt>
+                  <dt>{t('accounts.cognitionRole')}</dt>
                   <dd>{a.cognitionSalesRole}</dd>
-                  <dt>Technical support needed</dt>
+                  <dt>{t('accounts.support')}</dt>
                   <dd>{a.technicalSupportNeeded}</dd>
-                  <dt>Next action</dt>
+                  <dt>{t('accounts.nextAction')}</dt>
                   <dd>{a.nextAction}</dd>
-                  <dt>Risk</dt>
+                  <dt>{t('accounts.risk')}</dt>
                   <dd>{a.risk}</dd>
                 </dl>
               </Card>
             ))}
-          {openId === null && <div className="muted small">Select an account above to see its full plan.</div>}
+          {openId === null && <div className="muted small">{t('accounts.empty')}</div>}
         </div>
       </Section>
     </>

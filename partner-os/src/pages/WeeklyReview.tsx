@@ -1,6 +1,7 @@
 import { PageHeader, Section, Card, Pill, ConfidencePill, OpportunityTypePill } from '../components/ui'
-import { buildWeeklyReview, formatJPY } from '../data/pipeline'
+import { useWeeklyReview, formatJPY } from '../data/pipeline'
 import type { Opportunity } from '../data/opportunities'
+import { useI18n } from '../i18n/core'
 import type { ReactNode } from 'react'
 
 function OppRow({ o }: { o: Opportunity }) {
@@ -32,70 +33,67 @@ function ListCard({ title, count, children, tone }: { title: string; count?: num
 }
 
 export default function WeeklyReview() {
-  const w = buildWeeklyReview()
+  const { t } = useI18n()
+  const w = useWeeklyReview()
   const sourcedTotal = w.partnerSourced.reduce((t, o) => t + o.amountJPY, 0)
   const influencedTotal = w.partnerInfluenced.reduce((t, o) => t + o.amountJPY, 0)
 
   return (
     <>
-      <PageHeader
-        eyebrow="Forecast discipline"
-        title="Weekly Partner Pipeline Review"
-        desc="The operating rhythm: what's new, what moved, what's stalled, pipeline by sourcing and confidence, risks, required support and next-week priorities."
-      />
+      <PageHeader eyebrow={t('wk.eyebrow')} title={t('wk.title')} desc={t('wk.desc')} />
 
-      <Section title="Pipeline movement">
+      <Section title={t('wk.movement')}>
         <div className="grid-3">
-          <ListCard title="New opportunities" count={w.newOpportunities.length} tone="enablement">
+          <ListCard title={t('wk.new')} count={w.newOpportunities.length} tone="enablement">
             {w.newOpportunities.map((o) => <OppRow key={o.id} o={o} />)}
           </ListCard>
-          <ListCard title="Updated" count={w.updated.length} tone="strategy">
+          <ListCard title={t('wk.updated')} count={w.updated.length} tone="strategy">
             {w.updated.map((o) => <OppRow key={o.id} o={o} />)}
           </ListCard>
-          <ListCard title="Stalled" count={w.stalled.length} tone="forecast">
-            {w.stalled.length ? w.stalled.map((o) => <OppRow key={o.id} o={o} />) : <div className="muted small">None this week.</div>}
+          <ListCard title={t('wk.stalled')} count={w.stalled.length} tone="forecast">
+            {w.stalled.length ? w.stalled.map((o) => <OppRow key={o.id} o={o} />) : <div className="muted small">{t('common.noneThisWeek')}</div>}
           </ListCard>
         </div>
       </Section>
 
-      <Section title="Pipeline by sourcing">
+      <Section title={t('wk.bySourcing')}>
         <div className="grid-2">
-          <ListCard title={`Partner-sourced · ${formatJPY(sourcedTotal)}`}>
+          <ListCard title={`${t('sourcing.Partner-sourced')} · ${formatJPY(sourcedTotal)}`}>
             {w.partnerSourced.map((o) => <OppRow key={o.id} o={o} />)}
           </ListCard>
-          <ListCard title={`Partner-influenced · ${formatJPY(influencedTotal)}`}>
+          <ListCard title={`${t('sourcing.Partner-influenced')} · ${formatJPY(influencedTotal)}`}>
             {w.partnerInfluenced.map((o) => <OppRow key={o.id} o={o} />)}
           </ListCard>
         </div>
       </Section>
 
-      <Section title="Pipeline by forecast confidence">
+      <Section title={t('wk.byConfidence')}>
         <div className="grid-3">
-          <ListCard title="High confidence" count={w.high.length} tone="enablement">
+          <ListCard title={t('wk.high')} count={w.high.length} tone="enablement">
             {w.high.map((o) => <OppRow key={o.id} o={o} />)}
           </ListCard>
-          <ListCard title="Medium confidence" count={w.medium.length} tone="forecast">
+          <ListCard title={t('wk.medium')} count={w.medium.length} tone="forecast">
             {w.medium.map((o) => <OppRow key={o.id} o={o} />)}
           </ListCard>
-          <ListCard title="Low confidence" count={w.low.length} tone="forecast">
-            {w.low.length ? w.low.map((o) => <OppRow key={o.id} o={o} />) : <div className="muted small">None.</div>}
+          <ListCard title={t('wk.low')} count={w.low.length} tone="forecast">
+            {w.low.length ? w.low.map((o) => <OppRow key={o.id} o={o} />) : <div className="muted small">{t('common.none')}</div>}
           </ListCard>
         </div>
       </Section>
 
-      <Section title="Risks, support & forecast changes">
+      <Section title={t('wk.rsf')}>
         <div className="grid-3">
-          <ListCard title="Key risks">
+          <ListCard title={t('wk.keyRisks')}>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {w.keyRisks.map((r, i) => <li key={i} className="small"><strong>{r.account}:</strong> <span className="muted">{r.risk}</span></li>)}
             </ul>
           </ListCard>
-          <ListCard title="Required support">
+          <ListCard title={t('wk.support')}>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {w.requiredSupport.map((r, i) => <li key={i} className="small"><strong>{r.account}:</strong> <span className="muted">{r.support}</span></li>)}
             </ul>
           </ListCard>
-          <ListCard title="Forecast changes">
+          <ListCard title={t('wk.changes')}>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {w.forecastChanges.map((r, i) => <li key={i} className="small"><strong>{r.account}:</strong> <span className="muted">{r.change}</span></li>)}
             </ul>
@@ -103,7 +101,7 @@ export default function WeeklyReview() {
         </div>
       </Section>
 
-      <Section title="Next week priorities">
+      <Section title={t('wk.priorities')}>
         <Card>
           <ol style={{ margin: 0, paddingLeft: 18 }}>
             {w.nextWeekPriorities.map((p, i) => <li key={i} style={{ marginBottom: 6 }}>{p}</li>)}
